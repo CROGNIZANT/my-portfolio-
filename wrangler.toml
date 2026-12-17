@@ -1,0 +1,11 @@
+# Cloudflare Pages Configuration (wrangler.toml)
+
+# TODO: Confirm your Cloudflare Pages project name
+name = "krish-portfolio"
+
+# Build configuration for Cloudflare Pages
+[build]
+# TODO: Confirm your build command
+command = "npm run build"
+# TODO: Confirm your output directory
+output_dir = "dist"
