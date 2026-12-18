@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "ContactMessage": {
+      "title": "Contact Message",
+      "description": "An inquiry submitted through the portfolio contact form.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Sender full name",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Sender email address",
+          "minLength": 3,
+          "maxLength": 254,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "projectType": {
+          "type": "string",
+          "description": "Selected project scope category",
+          "enum": [
+            "Full Website Design & Development",
+            "Creative Motion & Interaction",
+            "E-Commerce Brand Platform",
+            "Frontend Engineering & UI Systems",
+            "Other / General Collaboration"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "description": "Inquiry message details",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        "status": {
+          "type": "string",
+          "description": "Workflow triage status managed by the portfolio owner",
+          "enum": [
+            "new",
+            "read",
+            "archived"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the inquiry was submitted"
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "projectType",
+        "message",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/contact_messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/ContactMessage"
+      },
+      "description": "Publicly creatable, owner-only readable contact inquiry records."
+    }
+  }
+}
