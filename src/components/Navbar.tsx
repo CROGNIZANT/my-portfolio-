@@ -53,7 +53,7 @@ export default function Navbar(_props: NavbarProps) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 px-6 sm:px-10 py-5 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-40 px-6 lg:px-10 py-5 transition-all duration-300 ${
           isOpen
             ? "bg-transparent text-white"
             : scrolled
@@ -61,11 +61,11 @@ export default function Navbar(_props: NavbarProps) {
               : "mix-blend-difference text-white"
         }`}
       >
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 lg:gap-8">
           {/* Zone 1: Single text element wordmark */}
           <a
             href="#top"
-            className={`script text-4xl sm:text-5xl tracking-normal text-white hover:text-[#c9b17a] transition-all duration-200 leading-none pt-1 ${
+            className={`script text-4xl sm:text-5xl tracking-normal text-white hover:text-[#c9b17a] transition-all duration-200 leading-none pt-1 whitespace-nowrap shrink-0 ${
               isOpen ? "opacity-0 invisible pointer-events-none" : "opacity-100 visible"
             }`}
             aria-label="Krish Singh Homepage"
@@ -75,9 +75,9 @@ export default function Navbar(_props: NavbarProps) {
             Krish
           </a>
 
-          {/* Zone 2: 4-6 Nav Links (Desktop) */}
+          {/* Zone 2: Nav Links (Desktop) */}
           <nav
-            className="hidden md:flex items-center gap-7 text-[0.78rem] font-extrabold uppercase tracking-wider text-white"
+            className="hidden md:flex items-center gap-3.5 lg:gap-6 xl:gap-7 text-[0.68rem] lg:text-[0.75rem] xl:text-[0.78rem] font-extrabold uppercase tracking-[0.06em] lg:tracking-[0.12em] xl:tracking-[0.14em] text-white"
             aria-label="Main Navigation"
           >
             {navLinks.map((link) => (
@@ -87,7 +87,7 @@ export default function Navbar(_props: NavbarProps) {
                 target={link.isExternal ? "_blank" : undefined}
                 rel={link.isExternal ? "noopener noreferrer" : undefined}
                 onClick={handleNavClick}
-                className={`relative py-1 transition-colors group flex items-center gap-1.5 ${
+                className={`relative py-1 transition-colors group flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
                   link.isApp ? "text-[#c9b17a] hover:text-white" : "hover:text-[#c9b17a]"
                 }`}
               >
@@ -102,9 +102,9 @@ export default function Navbar(_props: NavbarProps) {
           </nav>
 
           {/* Zone 3: Actions (Time badge, primary CTA & Mobile Menu Toggle) */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 lg:gap-5 shrink-0">
             {/* Live IST Clock */}
-            <div className="hidden lg:flex items-center gap-2 text-[0.7rem] uppercase tracking-widest text-[#8d887e]">
+            <div className="hidden xl:flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.14em] text-[#8d887e] whitespace-nowrap shrink-0">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span className="font-mono tabular-nums text-[#cfc9bd]">{currentTime || "IST"}</span>
               <span>· India</span>
@@ -113,7 +113,7 @@ export default function Navbar(_props: NavbarProps) {
             {/* Direct Contact Button */}
             <a
               href="#contact"
-              className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#0a0a0a] bg-[#c9b17a] hover:bg-white transition-colors rounded-sm"
+              className="hidden sm:inline-flex items-center justify-center px-4 py-2 lg:px-5 lg:py-2.5 text-xs font-bold uppercase tracking-wider text-[#0a0a0a] bg-[#c9b17a] hover:bg-white transition-colors rounded-xl whitespace-nowrap shrink-0"
             >
               Let&apos;s Talk ↗
             </a>

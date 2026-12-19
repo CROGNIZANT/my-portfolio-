@@ -14,8 +14,20 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
 body {
@@ -79,17 +91,19 @@ body {
   animation: dropLine 1.8s ease-in-out infinite;
 }
 
-/* Cursor custom styling */
+/* Cursor custom styling (GPU compositor-only) */
 .custom-cursor {
   position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
   pointer-events: none;
   border-radius: 9999px;
   background-color: #ffffff;
   mix-blend-mode: difference;
-  transform: translate(-50%, -50%);
-  transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1), 
-              height 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.2s ease;
+  will-change: transform, opacity;
+  transition: opacity 0.2s ease;
   z-index: 999;
 }
 

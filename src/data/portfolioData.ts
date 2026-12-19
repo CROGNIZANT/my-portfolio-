@@ -241,6 +241,18 @@ export const GITHUB_REPOS: GitHubRepo[] = [
     topics: ["Android", "APK", "Privacy", "Smali"],
     url: "https://github.com/CROGNIZANT/MT-Manager",
   },
+  {
+    id: "repo-insistor",
+    name: "INSISTOR",
+    fullName: "CROGNIZANT/INSISTOR",
+    description: "Digital platform and creative execution lab engineered for high-performance web applications and experimental interactive design systems.",
+    language: "TypeScript",
+    stars: 0,
+    forks: 0,
+    updated: "Updated Dec 2026",
+    topics: ["React", "TypeScript", "Tailwind", "Motion"],
+    url: "https://github.com/CROGNIZANT/INSISTOR",
+  },
 ];
 
 export const EXPERTISE_LIST: ExpertiseItem[] = [
@@ -281,15 +293,15 @@ export const EXPERTISE_LIST: ExpertiseItem[] = [
     ]
   },
   {
-    icon: "▦",
-    title: "Modern Web Apps",
-    description: "Developing interactive applications with component-based structure and dynamic data.",
-    tags: ["React", "APIs", "State", "Performance"],
+    icon: "↗",
+    title: "Day Trading",
+    description: "Active intraday market execution built on price action, disciplined risk management, and structured trade planning.",
+    tags: ["Price Action", "Order Flow", "Risk", "Journal"],
     details: [
-      "Declarative UI state management and optimistic updates",
-      "Seamless API integrations and robust error handling",
-      "Clean separation of business logic and presentation",
-      "Modern build tools and automated CI validation"
+      "Intraday market structure analysis, liquidity levels, and key session setups",
+      "Strict position sizing, asymmetric risk-reward targets, and drawdown limits",
+      "Consistent execution discipline guided by rule-based trading plans",
+      "Post-session trade journaling, review metrics, and performance refinement"
     ]
   },
 ];

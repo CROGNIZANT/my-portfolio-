@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
+
+const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function CreativeLab() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -11,7 +14,8 @@ export default function CreativeLab() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
+    let isInView = false;
     let width = (canvas.width = canvas.parentElement?.clientWidth || 800);
     let height = (canvas.height = 360);
 
@@ -158,23 +162,47 @@ export default function CreativeLab() {
         }
       });
 
-      animationFrameId = requestAnimationFrame(render);
+      if (isInView) {
+        animationFrameId = requestAnimationFrame(render);
+      } else {
+        animationFrameId = 0;
+      }
     };
 
-    render();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isInView = Boolean(entry?.isIntersecting);
+        if (isInView && animationFrameId === 0) {
+          animationFrameId = requestAnimationFrame(render);
+        } else if (!isInView && animationFrameId !== 0) {
+          cancelAnimationFrame(animationFrameId);
+          animationFrameId = 0;
+        }
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(canvas);
 
     return () => {
+      observer.disconnect();
       window.removeEventListener("resize", handleResize);
       canvas.removeEventListener("mousemove", handleMouseMove);
       canvas.removeEventListener("mouseleave", handleMouseLeave);
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId !== 0) cancelAnimationFrame(animationFrameId);
     };
   }, [activeMode, particleCount]);
 
   return (
     <section id="lab" className="py-20 sm:py-28 px-6 sm:px-10 border-t border-[#1a1a1a] bg-[#070707]">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.65, ease: EDITORIAL_EASE }}
+          className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4"
+        >
           <div>
             <span className="text-[0.72rem] text-[#8d887e] tracking-[0.2em] uppercase font-bold block mb-2">
               Interactive Sandbox
@@ -193,7 +221,7 @@ export default function CreativeLab() {
               <button
                 key={mode}
                 onClick={() => setActiveMode(mode)}
-                className={`px-3 py-1.5 text-xs font-bold uppercase tracking-wider border transition-colors ${
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider border transition-colors ${
                   activeMode === mode
                     ? "bg-[#c9b17a] text-[#0a0a0a] border-[#c9b17a]"
                     : "bg-[#111] text-[#8d887e] border-[#262626] hover:text-white"
@@ -203,10 +231,16 @@ export default function CreativeLab() {
               </button>
             ))}
           </div>
-        </div>
+        </motion.div>
 
         {/* Canvas Stage */}
-        <div className="relative border border-[#222] bg-[#0a0a0a] overflow-hidden group">
+        <motion.div
+          initial={{ opacity: 0, y: 30, scale: 0.985 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.75, delay: 0.08, ease: EDITORIAL_EASE }}
+          className="relative border border-[#222] rounded-2xl bg-[#0a0a0a] overflow-hidden group"
+        >
           <canvas
             ref={canvasRef}
             className="w-full h-[360px] block cursor-crosshair"
@@ -223,7 +257,7 @@ export default function CreativeLab() {
               [Toggle Density]
             </button>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,24 +1,55 @@
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowUpRight, Star, GitFork } from "lucide-react";
 import { GITHUB_REPOS } from "../data/portfolioData";
+import { useSmoothProgress } from "../lib/useSmoothProgress";
+
+const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function Works() {
+  const headingWrapRef = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: headingWrapRef,
+    offset: ["start end", "end start"],
+  });
+  const smoothProgress = useSmoothProgress(scrollYProgress);
+  const titleY = useTransform(smoothProgress, [0, 1], [36, -26]);
+  const titleScale = useTransform(smoothProgress, [0, 0.5, 1], [0.94, 1, 1.035]);
+
   return (
     <section
       id="work"
-      className="py-24 sm:py-32 px-6 sm:px-10 text-center border-t border-[#1a1a1a]"
+      className="py-24 sm:py-32 px-6 sm:px-10 text-center border-t border-[#1a1a1a] overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto">
-        <span className="text-[0.72rem] text-[#8d887e] tracking-[0.2em] uppercase font-bold block mb-2">
-          Scroll to explore my
-        </span>
+        <div ref={headingWrapRef}>
+          <motion.span
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
+            className="text-[0.72rem] text-[#8d887e] tracking-[0.2em] uppercase font-bold block mb-2"
+          >
+            Scroll to explore my
+          </motion.span>
 
-        <h2 className="font-anton text-[clamp(5rem,24vw,22rem)] leading-[0.85] text-[#c9b17a] uppercase tracking-normal select-none mb-16 sm:mb-20">
-          Work
-        </h2>
+          <motion.h2
+            style={{ y: titleY, scale: titleScale }}
+            className="font-anton text-[clamp(5rem,24vw,22rem)] leading-[0.85] text-[#c9b17a] uppercase tracking-normal select-none mb-16 sm:mb-20 will-change-transform"
+          >
+            Work
+          </motion.h2>
+        </div>
 
         {/* Open Source / GitHub Repositories */}
         <div className="text-left" aria-labelledby="work-repos-heading">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-10 border-b border-[#1e1e1e]">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.65, ease: EDITORIAL_EASE }}
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-10 border-b border-[#1e1e1e]"
+          >
             <div>
               <span className="text-[0.72rem] font-extrabold uppercase tracking-[0.2em] text-[#c9b17a] block mb-1.5">
                 Open Source
@@ -34,25 +65,33 @@ export default function Works() {
               href="https://github.com/CROGNIZANT"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#0f0f0f] border border-[#262626] hover:border-[#c9b17a] rounded-sm text-xs font-bold uppercase tracking-wider text-[#c9b17a] hover:text-white transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#0f0f0f] border border-[#262626] hover:border-[#c9b17a] rounded-xl text-xs font-bold uppercase tracking-wider text-[#c9b17a] hover:text-white transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
             >
               <span>GitHub Profile</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {GITHUB_REPOS.map((repo, index) => {
               const indexLabel = String(index + 1).padStart(2, "0");
               const updatedLabel = repo.updated.replace(/^Updated\s+/i, "");
 
               return (
-                <a
+                <motion.a
                   key={repo.id}
                   href={repo.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group bg-[#0a0a0a] border border-[#1f1f1f] hover:border-[#c9b17a]/80 rounded-sm p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200 cursor-pointer relative"
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: index * 0.09,
+                    ease: EDITORIAL_EASE,
+                  }}
+                  className="group bg-[#0a0a0a] border border-[#1f1f1f] hover:border-[#c9b17a]/80 rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200 cursor-pointer relative"
                   aria-label={`Open GitHub repository ${repo.fullName}`}
                 >
                   {/* Top Editorial Index & Language */}
@@ -130,7 +169,7 @@ export default function Works() {
                       </span>
                     </div>
                   </div>
-                </a>
+                </motion.a>
               );
             })}
           </div>

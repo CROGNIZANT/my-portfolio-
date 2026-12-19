@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { motion } from "motion/react";
+
+const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -85,7 +88,12 @@ export default function Contact() {
     <section id="contact" className="py-24 sm:py-32 px-6 sm:px-10 border-t border-[#1a1a1a]">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
         {/* Left Column: Direct Links & Info */}
-        <div>
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
+        >
           <span className="text-[0.72rem] text-[#8d887e] tracking-[0.2em] uppercase font-bold block mb-2">
             Get in touch
           </span>
@@ -177,10 +185,16 @@ export default function Contact() {
               </span>
             </a>
           </div>
-        </div>
+        </motion.div>
 
         {/* Right Column: Clean Form */}
-        <div className="border border-[#1e1e1e] rounded-2xl p-6 sm:p-8 bg-[#0a0a0a] shadow-xl">
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.75, delay: 0.1, ease: EDITORIAL_EASE }}
+          className="border border-[#1e1e1e] rounded-2xl p-6 sm:p-8 bg-[#0a0a0a] shadow-xl"
+        >
           {submitted ? (
             <div className="text-center py-14 space-y-4">
               <div className="w-16 h-16 rounded-full bg-[#151515] border border-[#c9b17a] text-[#c9b17a] text-2xl flex items-center justify-center mx-auto">
@@ -208,7 +222,7 @@ export default function Contact() {
                       website: "",
                     });
                   }}
-                  className="px-6 py-3 bg-[#151515] hover:bg-[#222] border border-[#333] hover:border-[#c9b17a] text-xs font-bold uppercase tracking-wider text-[#cfc9bd] transition-colors rounded-sm cursor-pointer"
+                  className="px-6 py-3 bg-[#151515] hover:bg-[#222] border border-[#333] hover:border-[#c9b17a] text-xs font-bold uppercase tracking-wider text-[#cfc9bd] transition-colors rounded-xl cursor-pointer"
                 >
                   Send Another Message
                 </button>
@@ -320,7 +334,7 @@ export default function Contact() {
               </button>
             </form>
           )}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

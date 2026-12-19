@@ -3,9 +3,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { MotionConfig } from "motion/react";
+import Lenis from "lenis";
 import Preloader from "./components/Preloader";
 import CustomCursor from "./components/CustomCursor";
+import ScrollProgressRail from "./components/ScrollProgressRail";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
@@ -21,100 +24,109 @@ import Footer from "./components/Footer";
 export default function App() {
   const [showPreloader, setShowPreloader] = useState(true);
 
-  // Scroll reveal observer
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("opacity-100", "translate-y-0");
-            entry.target.classList.remove("opacity-0", "translate-y-10");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
 
-    const targets = document.querySelectorAll(".reveal-item");
-    targets.forEach((t) => observer.observe(t));
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.2,
+    });
 
-    return () => observer.disconnect();
-  }, [showPreloader]);
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const href = anchor.getAttribute("href");
+      if (!href || href === "#") return;
+      const destination = href === "#top" ? 0 : document.querySelector<HTMLElement>(href);
+      if (destination === null) return;
+      e.preventDefault();
+      lenis.scrollTo(destination, { duration: 1.1 });
+    };
+
+    document.addEventListener("click", handleAnchorClick);
+
+    return () => {
+      document.removeEventListener("click", handleAnchorClick);
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#050505] text-white selection:bg-[#c9b17a] selection:text-[#0a0a0a]">
-      {/* Custom Difference Blend Ring Cursor */}
-      <CustomCursor />
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-[#050505] text-white selection:bg-[#c9b17a] selection:text-[#0a0a0a]">
+        {/* Champagne Gold Scroll Progress Rail */}
+        <ScrollProgressRail />
 
-      {/* Preloader Sequence */}
-      {showPreloader && (
-        <Preloader onComplete={() => setShowPreloader(false)} />
-      )}
+        {/* Custom Difference Blend Ring Cursor */}
+        <CustomCursor />
 
-      {/* Main Top Navigation */}
-      <Navbar
-        onReplayIntro={() => setShowPreloader(true)}
-      />
+        {/* Preloader Sequence */}
+        {showPreloader && (
+          <Preloader onComplete={() => setShowPreloader(false)} />
+        )}
 
-      {/* Content Flow */}
-      <main>
-        {/* Kinetic Hero */}
-        <Hero />
+        {/* Main Top Navigation */}
+        <Navbar
+          onReplayIntro={() => setShowPreloader(true)}
+        />
 
-        {/* Endless Marquee Ribbon */}
-        <Marquee />
+        {/* Content Flow */}
+        <main>
+          {/* Kinetic Hero */}
+          <Hero />
 
-        {/* Current Focus Ribbon */}
-        <section className="bg-[#0c0c0c] border-b border-[#1f1f1f] py-4 px-6 sm:px-10">
-          <div className="max-w-7xl mx-auto flex items-center justify-center text-center">
-            <p className="font-manrope text-xs sm:text-sm uppercase tracking-[0.18em] text-[#cfc9bd]">
-              Currently working on{" "}
-              <span className="text-[#c9b17a] font-extrabold">
-                Artificial Intelligence
-              </span>
-            </p>
-          </div>
-        </section>
+          {/* Endless Marquee Ribbon */}
+          <Marquee />
 
-        {/* Editorial About Me */}
-        <div className="reveal-item opacity-0 translate-y-10 transition-all duration-1000 ease-[cubic-bezier(0.2,0.7,0.2,1)]">
+          {/* Current Focus Ribbon */}
+          <section className="bg-[#0c0c0c] border-b border-[#1f1f1f] py-4 px-6 sm:px-10">
+            <div className="max-w-7xl mx-auto flex items-center justify-center text-center">
+              <p className="font-manrope text-xs sm:text-sm uppercase tracking-[0.18em] text-[#cfc9bd]">
+                Currently working on{" "}
+                <span className="text-[#c9b17a] font-extrabold">
+                  Artificial Intelligence
+                </span>
+              </p>
+            </div>
+          </section>
+
+          {/* Editorial About Me */}
           <About />
-        </div>
 
-        {/* Expertise Grid & Interactive Capabilities */}
-        <div className="reveal-item opacity-0 translate-y-10 transition-all duration-1000 ease-[cubic-bezier(0.2,0.7,0.2,1)]">
+          {/* Expertise Grid & Interactive Capabilities */}
           <Expertise />
-        </div>
 
-        {/* Selected Works Showcase */}
-        <div className="reveal-item opacity-0 translate-y-10 transition-all duration-1000 ease-[cubic-bezier(0.2,0.7,0.2,1)]">
+          {/* Selected Works Showcase */}
           <Works />
-        </div>
 
-        {/* Gaming Portfolio Experience */}
-        <div className="reveal-item opacity-0 translate-y-10 transition-all duration-1000 ease-[cubic-bezier(0.2,0.7,0.2,1)]">
+          {/* Gaming Portfolio Experience */}
           <GameSection />
-        </div>
 
-        {/* Software Projects */}
-        <div className="reveal-item opacity-0 translate-y-10 transition-all duration-1000 ease-[cubic-bezier(0.2,0.7,0.2,1)]">
+          {/* Software Projects */}
           <SoftwareSection />
-        </div>
 
-        {/* Interactive Creative Lab Canvas */}
-        <div className="reveal-item opacity-0 translate-y-10 transition-all duration-1000 ease-[cubic-bezier(0.2,0.7,0.2,1)]">
+          {/* Interactive Creative Lab Canvas */}
           <CreativeLab />
-        </div>
 
-        {/* Direct Contact & Collaboration Form */}
-        <div className="reveal-item opacity-0 translate-y-10 transition-all duration-1000 ease-[cubic-bezier(0.2,0.7,0.2,1)]">
+          {/* Direct Contact & Collaboration Form */}
           <Contact />
-        </div>
-      </main>
+        </main>
 
-      {/* Footer */}
-      <Footer />
-    </div>
+        {/* Footer */}
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }
